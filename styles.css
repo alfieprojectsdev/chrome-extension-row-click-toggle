@@ -1,0 +1,5 @@
+/* make tbody rows show pointer and keep checkbox cell default */
+table.items tbody tr { cursor: pointer; }
+table.items tbody tr td.checkbox-column { cursor: default; }
+/* focus outline for keyboard users */
+table.items tbody tr:focus { outline: 3px solid rgba(77,144,254,0.6); outline-offset: 2px; }

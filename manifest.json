@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Table Row Click to Toggle Checkbox",
+  "version": "0.1.0",
+  "description": "Make entire tbody rows clickable to toggle the first-column checkbox for tables with class 'items'.",
+  "permissions": [],
+  "host_permissions": [
+    "https://hasadmin.phivolcs.dost.gov.ph/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hasadmin.phivolcs.dost.gov.ph/*"
+      ],
+      "js": ["content-script.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
