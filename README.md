@@ -1,23 +1,42 @@
-Table Row Click to Toggle Checkbox - Chrome extension
+# Table Row Click to Toggle Checkbox — Chrome Extension
 
-What this does
-- Injects a small content script and CSS that makes entire <tbody> rows clickable for tables with class `items`.
-- Toggling occurs on the first-column checkbox (or the checkbox inside a cell with class `checkbox-column`).
-- Leaves interactive elements (links, inputs, selects, buttons) untouched.
-- Adds keyboard support: rows are focusable and can be toggled with Enter or Space.
+A lightweight Chrome extension that improves table usability in web-based hazard assessment or admin dashboards.  
+It makes entire table rows clickable to toggle their corresponding checkboxes — ideal for internal tools where you frequently review or batch-select items.
 
-How to load locally
-1. Open Chrome and go to chrome://extensions
-2. Enable "Developer mode" (top-right)
-3. Click "Load unpacked" and select this folder:
+Built for PHIVOLCS-style hazard assessment workflows.
 
-   chrome-extension-row-click-toggle
+---
 
-Notes and safety
-- The manifest currently uses `"matches": ["<all_urls>"]`. For privacy and safety, edit `manifest.json` to restrict `matches` to only the sites you trust (for example your internal host).
-- If a page dynamically replaces the table markup, the script watches for added tables and attaches handlers automatically.
-- If there are duplicate element IDs across pages/fragments, that can still cause issues for page scripts; this extension only manipulates checkboxes by DOM query and avoids changing IDs.
+## What It Does
 
-Customization
-- To target a different table selector, edit `TABLE_SELECTOR` inside `content-script.js`.
-- To disable keyboard handling, remove the keydown handler block.
+- Enables full-row click-to-toggle behavior for tables with class `.items`.
+- Automatically toggles the checkbox in the first column, or in a cell with class `.checkbox-column`.
+- Leaves interactive elements (links, buttons, inputs, selects) untouched.
+- Adds keyboard accessibility — rows can be focused and toggled using **Enter** or **Space**.
+- Watches for dynamically added tables and automatically re-applies handlers.
+
+---
+
+## How to Load Locally
+
+1. Open Chrome and go to `chrome://extensions`
+2. Enable **Developer Mode** (top-right toggle)
+3. Click **Load unpacked**
+4. Select the folder containing this extension (e.g. `chrome-extension-row-click-toggle`)
+
+Once loaded, it activates automatically on pages matching your configured `manifest.json` rules.
+
+---
+
+## Configuration & Safety Notes
+
+- The default `manifest.json` uses:
+  ```json
+  "matches": ["<all_urls>"]
+
+---
+
+## cense
+You may use and modify this code freely for non-commercial or internal projects.  
+Attribution appreciated but not required.  
+No warranty provided — use at your own risk.
