@@ -1,0 +1,16 @@
+{
+  "name": "chrome-extension-row-click-toggle",
+  "version": "1.0.0",
+  "description": "Chrome extension to toggle checkbox on table row click.",
+  "scripts": {
+    "zip": "bash zip.sh"
+  },
+  "keywords": [
+    "chrome-extension",
+    "ux",
+    "table",
+    "accessibility"
+  ],
+  "author": "",
+  "license": "MIT"
+}
